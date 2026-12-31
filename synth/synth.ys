@@ -1,0 +1,12 @@
+read_verilog -Irtl rtl/rv32i_alu.v rtl/rv32i_regfile.v rtl/rv32i_branch_pred.v rtl/rv32i_hazard_unit.v rtl/rv32i_lsu.v rtl/rv32i_core.v
+hierarchy -check -top rv32i_core
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
+check -assert
+stat
